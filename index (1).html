@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY EVERYTHING</title>
+<meta name="description" content="A romantic page with love quotes, flowers, a letter, memories, songs, voice notes, and photo frames.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital@0;1&amp;family=Parisienne&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    --bg: #4a0f2b;
+    --paper: #fff1f3;
+    --ink: #3d0c24;
+    --rose: #f48aa6;
+    --leaf: #8fb59a;
+  }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 10% 10%, #ffd3df, transparent 40%) fixed,
+      radial-gradient(circle at 90% 35%, #e6dcff, transparent 42%) fixed,
+      radial-gradient(circle at 30% 90%, #d8efdc, transparent 45%) fixed,
+      #fffafb;
+    color: #5a2a3f;
+    font: 22px/1.7 Lora, Georgia, serif;
+    text-align: center;
+  }
+  main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 32px 20px;
+  }
+  h1 {
+    font: 400 clamp(3.4rem, 13vw, 9rem)/1.25 "Great Vibes", cursive;
+    margin: 12px 0;
+    color: #b83d68;
+    text-shadow: none;
+  }
+  h2 {
+    font: 400 3.4rem Parisienne, cursive;
+    color: #b83d68;
+    text-shadow: none;
+    margin: 56px 0 16px;
+  }
+  h2::after {
+    content: "♥";
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  #song {
+    color: #7a2342 !important;
+  }
+  .f {
+    font-size: 3rem;
+    letter-spacing: .3em;
+  }
+  blockquote {
+    margin: 24px 0;
+    font-style: italic;
+    font-size: 1.6rem;
+  }
+  .letter {
+    background: #fff !important;
+    color: #5a2a3f;
+    padding: 32px 24px;
+    border-radius: 28px;
+    white-space: pre-wrap;
+    text-align: left;
+    transform: none;
+    box-shadow: 0 0 0 5px #f4b6c8, 0 14px 34px rgba(184, 61, 104, .18);
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px !important;
+  }
+  figure {
+    margin: 0;
+    background: #fff !important;
+    color: #5a2a3f;
+    padding: 14px 14px 20px !important;
+    border-radius: 3px !important;
+    transform: rotate(-3deg);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .22) !important;
+  }
+  #photos figure:nth-child(even) {
+    transform: rotate(3deg);
+  }
+  figure div, figure img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 !important;
+    object-fit: cover;
+    background: #f7cdd7;
+    font-size: 2.5rem;
+    border-radius: 0 !important;
+  }
+  figcaption {
+    font: 1.8rem Parisienne, cursive;
+    min-height: 2.2em;
+    padding-top: 8px;
+  }
+  details {
+    background: #fff !important;
+    color: #5a2a3f;
+    border-radius: 24px;
+    margin: 14px 0;
+    text-align: left;
+    border: 3px solid #f4b6c8 !important;
+    box-shadow: 0 12px 30px rgba(184, 61, 104, .16);
+  }
+  summary {
+    cursor: pointer;
+    padding: 16px 20px;
+    font: 2rem Parisienne, cursive;
+    list-style: none;
+  }
+  summary::before {
+    content: "💌 ";
+  }
+  details p {
+    margin: 0;
+    padding: 0 20px 20px;
+    white-space: pre-wrap;
+  }
+  details[open] p {
+    animation: word .8s ease;
+  }
+  button {
+    font: 1.1rem Lora, serif;
+    background: var(--rose);
+    color: var(--ink);
+    border: 0;
+    border-radius: 40px;
+    padding: 14px 28px;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  button, #boxes a, #dobox a {
+    transition: scale .25s;
+  }
+  button:hover, #boxes a:hover, #dobox a:hover {
+    scale: 1.06;
+  }
+  #why {
+    min-height: 3.4em;
+    font: 1.7rem Parisienne, cursive;
+  }
+  #days {
+    font: 2.4rem Parisienne, cursive;
+  }
+  #mem article, #album article {
+    background: rgba(255, 255, 255, .85) !important;
+    border: 1px solid #f4b6c8;
+    border-left: 4px solid var(--rose);
+    border-radius: 24px;
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    text-align: left;
+    white-space: pre-wrap;
+    box-shadow: 0 10px 24px rgba(184, 61, 104, .12);
+  }
+  #mem h3, #album h3 {
+    font: 2rem Parisienne, cursive;
+    margin: 0;
+    color: #b83d68;
+  }
+  #mem p, #album p {
+    margin: 4px 0 16px;
+  }
+  #boxes textarea, #dobox textarea {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 12px;
+    border-radius: 24px !important;
+    border: 3px solid #f4b6c8 !important;
+    background: #fff !important;
+    color: #5a2a3f;
+    margin-bottom: 12px;
+    box-shadow: 0 12px 30px rgba(184, 61, 104, .16);
+  }
+  #boxes blockquote, #dobox blockquote, #dreams p {
+    background: rgba(255, 255, 255, .85) !important;
+    border: 1px solid #f4b6c8;
+    border-radius: 24px;
+    padding: 14px 22px;
+    box-shadow: 0 10px 24px rgba(184, 61, 104, .12);
+  }
+  .p {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    animation: fall linear infinite;
+    font-size: 0 !important;
+    width: 18px;
+    height: 22px;
+    border-radius: 80% 0 70% 30%;
+    background: linear-gradient(135deg, #ffc2d1, #f27a9d);
+    opacity: .7;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .p {
+      display: none;
+    }
+  }
+  .rv {
+    opacity: 0;
+    translate: 0 36px;
+    scale: .96;
+  }
+  .rv, .on {
+    transition: opacity 1s ease, translate 1s cubic-bezier(.22, .7, .25, 1), scale 1s ease;
+  }
+  .on {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      transition: none;
+    }
+  }
+  .w {
+    opacity: 0;
+    display: inline-block;
+  }
+  .seen .w {
+    animation: word 1.1s cubic-bezier(.22, .7, .25, 1) forwards;
+  }
+  @keyframes word {
+    from {
+      opacity: 0;
+      transform: translateY(.45em);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .w {
+      opacity: 1;
+    }
+    .seen .w {
+      animation: none;
+    }
+  }
+  #ed {
+    display: none;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 24px;
+    box-shadow: 0 12px 30px rgba(184, 61, 104, .16);
+    border: 2px solid #f4b6c8;
+  }
+  #ed label {
+    display: block;
+    margin-top: 14px;
+  }
+  #ed textarea, #ed input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    font: 16px Lora, serif;
+    padding: 8px;
+    border: 1px solid #d9b2be;
+    border-radius: 8px;
+  }
+  #ed button {
+    margin: 10px 6px 0 0;
+    padding: 10px 20px;
+  }
+  #plist > div {
+    margin-top: 10px;
+    padding: 10px;
+    background: #ffe3e8;
+    border-radius: 10px;
+  }
+  #voice > div {
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid #f4b6c8;
+    border-radius: 24px;
+    padding: 16px;
+    margin: 14px auto;
+    max-width: 520px;
+    box-shadow: 0 10px 24px rgba(184, 61, 104, .12);
+  }
+  #voice audio {
+    width: 100%;
+    max-width: 440px;
+  }
+  #edit {
+    margin-top: 40px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+</style>
+<script id="shared" type="application/json">{"stamp":1798554780002,"content":{"title":"You & Me, Forever","intro":"I love you, today and every day after it.","flowers":"🌹🌷🌸🌷🌹","quotes":"Of all the places in the world, my favourite is next to you.\nYou are the calm in my day and the reason I smile at my phone.\nI would choose you again, every single time.","message":"My love,\n\nI want you to understand just how much you mean to me and how deeply I love you. Sometimes I feel like words aren't enough to explain everything I have in my heart for you, but I will always try to show you through my actions, my patience, and the way I treat you every single day.\n\nI want you to know that I will always be there for you, through the beautiful moments and the difficult ones. I want to be the person you can run to when the world feels heavy, the person who listens when you need to talk, the person who holds you when you need comfort, and the person who never makes you feel like you're facing anything alone. I don't just want to be your boyfriend; I want to be your safe place, your biggest supporter, your best friend, and your partner in everything.\n\nWhen I look at you, I don't just see someone I love today. I see my future. I see the woman I want to build a home with, grow old with, and share every chapter of my life with. I want you to be the mother of my sons, the woman beside me as we build our family, and the person I come home to every day. I want to experience life with you, celebrate our achievements together, overcome challenges together, and create memories that we'll talk about when we're old.\n\nThere's also something important I want you to understand. When I talk to you about certain things, when I express my opinions, or when I tell you what I want or how I feel, please understand that my intention is never to control you or take away your freedom. I'm simply expressing my feelings, my desires, and what I hope for in our relationship. I want us to understand each other, communicate openly, and find a balance where both of us feel heard, respected, and loved. I never want you to feel like you have to lose yourself to be with me. I want us to grow together while still being ourselves.\n\nI promise to always work on being the most caring partner, the most supportive brother, the most loyal friend, and one day, the most loving husband I could possibly be. I don't claim to be perfect, but I promise that I will always try, learn, improve, and give you the love and care you deserve. I want my actions to make you feel loved, appreciated, respected, and secure.\n\nI don't want a temporary love with you. I want something real, something strong, something that lasts. I want the ordinary days just as much as the extraordinary ones. I want the laughter, the late-night conversations, the little arguments we learn from, the adventures, the family moments, and everything in between.\n\nI choose you, and I want to keep choosing you. \n\nI love you more than I can put into words, and I hope that one day, when you look at our life together, you'll understand that everyday im loving you more and more, and every dream I have about the future has you in it.\n\nYou are not just someone I want to love. You are someone I want to build a future of love with. ❤️\n\n\nForever yours","letters":"Open when you miss me\nClose your eyes. A part of me is already there with you, holding your hand.\n---\nOpen when you are sad\nYou do not have to be strong with me. Bring me your heavy days too.\n---\nOpen when you doubt yourself\nI wish you could borrow my eyes. You would see someone kind, brave and beautiful.\n---\nOpen when you want to know how much\nMore than I know how to say. You are my everything.","reasons":"The way you laugh\nHow you care about the little things\nYour kind heart\nYou make ordinary days special\nWith you, I feel at home","photos":[],"since":"2026-10-25","music":"","next":"2027-02-14","song":"","surprise":"Out of everyone in the world, I will always choose you. Today, tomorrow and forever. (224)","memories":"The first time we met\n25-10-2026\n---\nOur first date\non a car ride and ate kebda 4-11-2026\n---\nThe moment I knew\nWhen did you know she was the one?\n---\nMy favourite day with you\nwhen i gave you a necklace 3-12-2026","dreams":"Travel somewhere new together\nBuild a home full of laughter\nGrow old side by side","extras":[],"songs":[],"wishes":[{"kind":"msg","text":"I want you to be the last and i want to be your last please I don’t want us to lose each other over anything; I want us to keep loving each other for the rest of our lives.","at":1798554470370},{"kind":"promise","text":"My promise for you that i will keep loving you forever until my last breath.","at":1798554489353}],"album":[],"voices":[]},"media":{}}</script>
+</head>
+<body>
+<main>
+  <!-- Header & Counters -->
+  <div class="f" id="fl1"></div>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <p id="days"></p>
+  <p id="count" style="font:2rem Parisienne,cursive"></p>
+  <div id="quotes"></div>
+
+  <!-- Letter -->
+  <h2>A letter for you</h2>
+  <div class="letter" id="msg"></div>
+
+  <!-- Memories & Interactive Album -->
+  <h2>Our memories</h2>
+  <div id="mem"></div>
+  <div id="album"></div>
+  <div id="addm"></div>
+
+  <!-- Dreams -->
+  <h2>Our dreams</h2>
+  <div id="dreams"></div>
+  <div id="nd">
+    <textarea id="ndt" rows="3" aria-label="Add to our dreams" placeholder="Write anything you want to add" style="box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:24px;border:3px solid #f4b6c8;background:#fff;color:#5a2a3f"></textarea>
+    <p><button id="ndb" type="button">✨ Add to our dreams</button></p>
+    <p id="ndm" aria-live="polite"></p>
+  </div>
+
+  <!-- Wishes, Promises & Messages -->
+  <div id="dobox"></div>
+  <div id="boxes"></div>
+
+  <!-- Voice Notes -->
+  <h2>Our voice notes</h2>
+  <p>Up to 30 seconds each.</p>
+  <button id="rec" type="button">🎙️ Record a voice note</button>
+  <button id="recx" type="button" hidden="">✖ Cancel recording</button>
+  <p id="vm" aria-live="polite"></p>
+  <div id="voice"></div>
+
+  <!-- Open When Letters -->
+  <h2>Open when…</h2>
+  <div id="letters"></div>
+
+  <!-- Why I Love You -->
+  <h2>Why I love you</h2>
+  <p id="why" aria-live="polite">Press the button, my love.</p>
+  <button id="btn" type="button">Tell me a reason</button>
+
+  <!-- Photo Gallery -->
+  <h2>Us</h2>
+  <div class="photos" id="photos"></div>
+  <p><a id="song" target="_blank" rel="noopener" style="color:var(--paper)" hidden="">🎵 Play our song</a></p>
+
+  <!-- Songs We Love -->
+  <h2>Songs we love</h2>
+  <div id="banner"></div>
+  <div id="songs"></div>
+  <p><label>Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label></p>
+  <p id="addsong"><label>Add songs (MP4 or audio files) <input type="file" id="sf" accept="video/mp4,audio/*" multiple=""></label></p>
+  <p id="sm" aria-live="polite"></p>
+
+  <!-- Surprise Heart -->
+  <h2>One last thing</h2>
+  <button id="heart" type="button" aria-label="Open the surprise" style="font-size:3.5rem;background:none">💖</button>
+  <p id="sur" aria-live="polite" style="white-space:pre-wrap"></p>
+
+  <!-- Floating Background Music -->
+  <audio id="au" loop=""></audio>
+  <button id="mus" type="button" style="position:fixed;right:16px;bottom:16px;z-index:9" hidden="">🎵 Play music</button>
+
+  <!-- Edit Button & Inline Editor -->
+  <p><button id="share" type="button">💌 Share my site</button></p>
+  <p id="shm" aria-live="polite"></p>
+  <p><button id="shsend" type="button" hidden="">📤 Send it</button> <button id="shdl" type="button" hidden="">⬇️ Download it</button></p>
+
+  <!-- Edit Button & Inline Editor -->
+  <button id="edit" type="button">✏️ Edit my site</button>
+  <div id="ed">
+    <label>Site name<input type="text" data-k="title"></label>
+    <label>Line under the name<input type="text" data-k="intro"></label>
+    <label>Flowers<input type="text" data-k="flowers"></label>
+    <label>Quotes (one per line)<textarea rows="4" data-k="quotes"></textarea></label>
+    <label>Your message<textarea rows="6" data-k="message"></textarea></label>
+    <label>Letters (first line is the title; put --- between letters)<textarea rows="12" data-k="letters"></textarea></label>
+    <label>Reasons (one per line)<textarea rows="6" data-k="reasons"></textarea></label>
+    <label>The day we started (year-month-day, like 2025-03-14)<input type="text" data-k="since"></label>
+    <label>Memories (first line is the title; put --- between memories)<textarea rows="10" data-k="memories"></textarea></label>
+    <label>Dreams (one per line)<textarea rows="5" data-k="dreams"></textarea></label>
+    <label>Next special date<input type="text" data-k="next" placeholder="2027-02-14"></label>
+    <label>Our song link<input type="text" data-k="song" placeholder="https://..."></label>
+    <label>Surprise message<textarea rows="4" data-k="surprise"></textarea></label>
+    <label>Background song (choose an MP4 or audio file)<input type="file" id="mf" accept="video/mp4,audio/*"></label>
+    <input type="hidden" data-k="music">
+    <label>Add photos<input type="file" id="up" accept="image/*" multiple=""></label>
+    <div id="plist"></div>
+    <button id="save" type="button">Save changes</button>
+    <button id="backup" type="button">Download backup (JSON)</button>
+    <button id="close" type="button">Close without saving</button>
+    <p id="st" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+// Clean copy of this page, taken before anything is drawn (used for sharing)
+const PAGE = (() => {
+  const root = document.documentElement.cloneNode(true);
+  root.querySelector("#shared")?.remove();
+  return "<!doctype html>\n" + root.outerHTML;
+})();
+// Present only inside a shared copy
+const SHARED = JSON.parse(document.getElementById("shared")?.textContent || "null");
+const STORAGE_KEY = "my_everything_v4_content" + (SHARED ? "_" + SHARED.stamp : "");
+const DB_NAME = "my_everything_v4_db";
+const DB_STORE = "media";
+
+// Default romantic site content
+let data = {
+  title: "You & Me, Forever",
+  intro: "I love you, today and every day after it.",
+  flowers: "🌹🌷🌸🌷🌹",
+  quotes: "Of all the places in the world, my favourite is next to you.\nYou are the calm in my day and the reason I smile at my phone.\nI would choose you again, every single time.",
+  message: "My love,\n\nYour message will be written here.\n\nForever yours",
+  letters: "Open when you miss me\nClose your eyes. A part of me is already there with you, holding your hand.\n---\nOpen when you are sad\nYou do not have to be strong with me. Bring me your heavy days too.\n---\nOpen when you doubt yourself\nI wish you could borrow my eyes. You would see someone kind, brave and beautiful.\n---\nOpen when you want to know how much\nMore than I know how to say. You are my everything.",
+  reasons: "The way you laugh\nHow you care about the little things\nYour kind heart\nYou make ordinary days special\nWith you, I feel at home",
+  photos: [],
+  since: "2026-10-25",
+  music: "",
+  next: "2027-02-14",
+  song: "",
+  surprise: "Out of everyone in the world, I choose you. Today, tomorrow and always.",
+  memories: "The first time we met\nWrite what you remember about that day.\n---\nOur first date\nWhere did we go, and what made you smile?\n---\nThe moment I knew\nWhen did you know she was the one?\n---\nMy favourite day with you\nTell the story here.",
+  dreams: "Travel somewhere new together\nBuild a home full of laughter\nGrow old side by side",
+  extras: [],
+  songs: [],
+  wishes: [],
+  album: [],
+  voices: []
+};
+
+let draft = [];
+let i = 0;
+const ready = true;
+const blobUrlCache = new Map();
+
+const el = (t, x) => {
+  const e = document.createElement(t);
+  if (x !== undefined) e.textContent = x;
+  return e;
+};
+const lines = s => (s || "").split("\n").filter(x => x.trim());
+
+// IndexedDB wrapper for storing binary media (photos, songs, banners, voice notes) locally
+function openMediaDB() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is not supported in this browser."));
+      return;
+    }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("Could not open local media database."));
+  });
+}
+
+async function putMedia(fileOrBlob) {
+  const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+  const db = await openMediaDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put({ id, blob: fileOrBlob, type: fileOrBlob.type || "" });
+    tx.oncomplete = () => resolve({ id });
+    tx.onerror = () => reject(tx.error || new Error("Failed to save media locally."));
+  });
+}
+
+async function getMediaUrl(id) {
+  if (!id) return "";
+  const str = String(id);
+  if (str.startsWith("data:") || str.startsWith("blob:") || str.startsWith("http")) return str;
+  if (blobUrlCache.has(id)) return blobUrlCache.get(id);
+  try {
+    const db = await openMediaDB();
+    const record = await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, "readonly");
+      const req = tx.objectStore(DB_STORE).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    if (!record || !record.blob) return "";
+    const url = URL.createObjectURL(record.blob);
+    blobUrlCache.set(id, url);
+    return url;
+  } catch (e) {
+    console.warn("Media lookup error:", e);
+    return "";
+  }
+}
+
+function setMediaSrc(target, id) {
+  if (!id) {
+    target.removeAttribute("src");
+    delete target.dataset.mediaId;
+    return;
+  }
+  const str = String(id);
+  if (str.startsWith("data:") || str.startsWith("blob:") || str.startsWith("http")) {
+    target.src = str;
+    return;
+  }
+  target.dataset.mediaId = id;
+  getMediaUrl(id).then(url => {
+    if (target.dataset.mediaId === id && url) {
+      target.src = url;
+    }
+  });
+}
+
+// LocalStorage persistence for structured site content
+function loadContent() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      data = { ...data, ...parsed };
+    }
+  } catch (e) {
+    console.warn("Could not load saved content:", e);
+  }
+}
+
+function saveContent(next) {
+  const merged = { ...data, ...next };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  data = merged;
+  window.dispatchEvent(new CustomEvent("site-content-updated"));
+}
+
+// Browsers block sound until the visitor taps, so greet with a heart to tap
+let coverShown = false;
+function openCover() {
+  if (coverShown) return;
+  coverShown = true;
+  const au = $("au");
+  const c = el("button", "💗 Tap to open");
+  c.type = "button";
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;z-index:100;background:#ffe3e8;color:#5a2a3f;font:2.5rem Parisienne,cursive;cursor:pointer";
+  c.onclick = () => {
+    au.play().catch(() => {});
+    c.remove();
+  };
+  document.body.append(c);
+}
+
+// Main render
+function render() {
+  $("title").textContent = data.title;
+  document.title = data.title;
+  $("intro").textContent = data.intro;
+  $("fl1").textContent = data.flowers;
+  $("msg").textContent = data.message;
+
+  $("quotes").replaceChildren(
+    ...lines(data.quotes).map(q => el("blockquote", "“" + q + "”"))
+  );
+
+  $("letters").replaceChildren(
+    ...(data.letters || "").split(/^---$/m).filter(x => x.trim()).map(b => {
+      const [t, ...w] = b.trim().split("\n");
+      const d = el("details");
+      d.append(el("summary", t), el("p", w.join("\n")));
+      return d;
+    })
+  );
+
+  $("photos").replaceChildren(
+    ...(data.photos || []).map(p => {
+      const f = el("figure");
+      const m = el("img");
+      setMediaSrc(m, p.id || p.src || "");
+      m.alt = p.cap || "Our photo";
+      f.append(m, el("figcaption", p.cap || ""));
+      return f;
+    })
+  );
+
+  extra();
+}
+
+// Word-by-word blur-fade reveal
+function reveal() {
+  const io = new IntersectionObserver(list =>
+    list.forEach(v => {
+      if (v.isIntersecting) {
+        v.target.classList.add("seen");
+        io.unobserve(v.target);
+      }
+    })
+  );
+  for (const b of [$("title"), $("intro"), $("msg"), ...document.querySelectorAll("#quotes blockquote, #dreams p")]) {
+    let n = 0;
+    b.classList.remove("seen");
+    b.replaceChildren(
+      ...b.textContent.split(/(\s+)/).map(x => {
+        if (!x.trim()) return x;
+        const s = el("span", x);
+        s.className = "w";
+        s.style.animationDelay = Math.min(n++ * 0.14, 6) + "s";
+        return s;
+      })
+    );
+    io.observe(b);
+  }
+}
+
+function extra() {
+  if (ready) {
+    const box = $("photos");
+    box.querySelectorAll(".empty").forEach(e => e.remove());
+    for (let n = box.children.length; n < 6; n++) {
+      const f = el("figure");
+      f.className = "empty";
+      f.style.cursor = "pointer";
+      f.append(el("div", "📷"), el("figcaption", "Tap to add a photo"));
+      f.onclick = () => $("photos").querySelector("figure.empty input")?.click();
+      box.append(f);
+    }
+  }
+
+  queueMicrotask(reveal);
+  queueMicrotask(() => plus(true));
+  queueMicrotask(photoNotes);
+  queueMicrotask(morePhotos);
+  queueMicrotask(() => {
+    songs();
+    banners();
+  });
+  queueMicrotask(place);
+
+  const au = $("au");
+  const mus = $("mus");
+  mus.hidden = !data.music;
+  if (data.music && au.dataset.mediaId !== data.music) {
+    setMediaSrc(au, data.music);
+    au.play().catch(() => {});
+    openCover();
+  } else if (!data.music) {
+    au.pause();
+    au.removeAttribute("src");
+    delete au.dataset.mediaId;
+  }
+  au.onplay = () => { mus.textContent = "⏸ Pause music"; };
+  au.onpause = () => { mus.textContent = "🎵 Play music"; };
+  mus.onclick = () => (au.paused ? au.play().catch(() => {}) : au.pause());
+
+  const left = Math.ceil((Date.parse(data.next) - Date.now()) / 864e5);
+  $("count").textContent = left > 0
+    ? "💍 Our special day: " + new Date(data.next + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + " · " + left + " days to go"
+    : "";
+
+  $("song").hidden = !(data.song || "").startsWith("https://");
+  if (!$("song").hidden) $("song").href = data.song;
+
+  $("heart").onclick = () => { $("sur").textContent = data.surprise || ""; };
+
+  clearInterval(window.tm);
+  const tick = () => {
+    const s = Math.floor((Date.now() - Date.parse((data.since || "2026-10-25") + "T00:00:00")) / 1000);
+    $("days").textContent = !isNaN(s) && s >= 0
+      ? Math.floor(s / 86400) + " days, " + (Math.floor(s / 3600) % 24) + " hours, " + (Math.floor(s / 60) % 60) + " minutes, " + (s % 60) + " seconds of loving you 💞"
+      : "⏳ Check your start date in Edit my site";
+  };
+  tick();
+  window.tm = setInterval(tick, 1000);
+
+  $("mem").replaceChildren(
+    ...(data.memories || "").split(/^---$/m).filter(x => x.trim()).map(b => {
+      const [h, ...w] = b.trim().split("\n");
+      const a = el("article");
+      a.append(el("h3", h), el("p", w.join("\n")));
+      return a;
+    })
+  );
+
+  $("dreams").replaceChildren(...lines(data.dreams).map(d => el("p", "✨ " + d)));
+}
+
+function plist() {
+  $("plist").replaceChildren(
+    ...draft.map((p, n) => {
+      const row = el("div");
+      const c = el("input");
+      const x = el("button", "Remove photo " + (n + 1));
+      x.type = "button";
+      c.type = "text";
+      c.value = p.cap || "";
+      c.placeholder = "Caption for photo " + (n + 1);
+      c.oninput = () => { p.cap = c.value; };
+      x.onclick = () => {
+        draft.splice(n, 1);
+        plist();
+      };
+      row.append(c, x);
+      return row;
+    })
+  );
+}
+
+const fields = () => document.querySelectorAll("[data-k]");
+
+// Editor panel (always accessible with zero sign-in)
+$("edit").onclick = () => {
+  fields().forEach(f => { f.value = data[f.dataset.k] ?? ""; });
+  draft = (data.photos || []).map(p => ({ ...p }));
+  plist();
+  $("st").textContent = "";
+  $("ed").style.display = "block";
+  $("edit").hidden = true;
+  $("ed").scrollIntoView({ behavior: "smooth" });
+};
+
+$("close").onclick = () => {
+  $("ed").style.display = "none";
+  $("edit").hidden = false;
+};
+
+$("mf").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("save").disabled = true;
+  $("st").textContent = "Saving song locally…";
+  try {
+    const r = await putMedia(f);
+    document.querySelector('[data-k="music"]').value = r.id;
+    $("st").textContent = "Song added. Press Save changes.";
+  } catch (x) {
+    $("st").textContent = "Upload failed: " + x.message;
+  }
+  $("save").disabled = false;
+};
+
+$("up").onchange = async e => {
+  const files = [...e.target.files];
+  $("save").disabled = true;
+  try {
+    for (const f of files) {
+      $("st").textContent = "Saving " + f.name + " locally…";
+      const r = await putMedia(f);
+      draft.push({ id: r.id, cap: "" });
+      plist();
+    }
+    $("st").textContent = "Photos added. Press Save changes.";
+  } catch (x) {
+    $("st").textContent = "Upload failed: " + x.message;
+  }
+  $("save").disabled = false;
+  e.target.value = "";
+};
+
+$("save").onclick = () => {
+  const next = { ...data, photos: draft };
+  fields().forEach(f => { next[f.dataset.k] = f.value; });
+  $("st").textContent = "Saving…";
+  try {
+    saveContent(next);
+    i = 0;
+    render();
+    $("st").textContent = "Saved locally in this browser.";
+  } catch (x) {
+    $("st").textContent = "Not saved: " + x.message;
+  }
+};
+
+// Download JSON backup of structured text & metadata
+$("backup").onclick = () => {
+  try {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      content: data
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "my-everything-backup.json";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    $("st").textContent = "Backup downloaded!";
+  } catch (x) {
+    $("st").textContent = "Backup failed: " + x.message;
+  }
+};
+
+$("btn").onclick = () => {
+  const r = lines(data.reasons);
+  if (r.length) $("why").textContent = r[i++ % r.length] + " 💗";
+};
+
+// Sharing: pack the words, photos, songs and voice notes into one file
+(() => {
+  let file;
+  const toDataUrl = blob => new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result);
+    r.onerror = () => no(r.error);
+    r.readAsDataURL(blob);
+  });
+  const ids = (v, out = new Set()) => {
+    if (typeof v === "string") { if (v.startsWith("m_")) out.add(v); }
+    else if (v && typeof v === "object") Object.values(v).forEach(x => ids(x, out));
+    return out;
+  };
+
+  $("share").onclick = async () => {
+    $("share").disabled = true;
+    $("shsend").hidden = $("shdl").hidden = true;
+    $("shm").textContent = "Getting your site ready…";
+    try {
+      const media = {};
+      let missing = 0;
+      for (const id of ids(data)) {
+        const url = await getMediaUrl(id);
+        if (url) media[id] = await toDataUrl(await (await fetch(url)).blob());
+        else missing++;
+      }
+      const json = JSON.stringify({ stamp: Date.now(), content: data, media }).replace(/</g, "\\u003c");
+      const tag = '<script id="shared" type="application/json">' + json + "<\/script>\n";
+      const html = PAGE.replace("</head>", () => tag + "</head>");
+      file = new File([html], "for-you.html", { type: "text/html" });
+      $("shm").textContent = "Ready (" + (file.size / 1048576).toFixed(1) + " MB)." +
+        (missing ? " " + missing + " item(s) could not be found and were left out." : "");
+      $("shsend").hidden = !navigator.canShare?.({ files: [file] });
+      $("shdl").hidden = false;
+    } catch (x) {
+      $("shm").textContent = "Could not prepare it: " + x.message;
+    }
+    $("share").disabled = false;
+  };
+
+  $("shsend").onclick = () => navigator.share({ files: [file], title: data.title }).catch(x => {
+    if (x.name !== "AbortError") $("shm").textContent = "Sending did not work. Download it and attach it instead.";
+  });
+
+  $("shdl").onclick = () => {
+    const url = URL.createObjectURL(file);
+    const a = el("a");
+    a.href = url;
+    a.download = file.name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  };
+})();
+
+// Initialize content & render
+if (SHARED) {
+  data = { ...data, ...SHARED.content };
+  for (const [id, url] of Object.entries(SHARED.media)) blobUrlCache.set(id, url);
+}
+loadContent();
+render();
+new MutationObserver(() => plus()).observe(document.querySelector("main"), { childList: true, subtree: true });
+plus(true);
+
+function place() {
+  const p = [...$("dreams").querySelectorAll(":scope > p")].find(x => /travel/i.test(x.textContent));
+  if (!p) return;
+  p.id = "pl";
+  p.dataset.key = "Travel";
+  plus(true);
+}
+
+function keep(extras) {
+  saveContent({ ...data, extras });
+  plus(true);
+}
+
+// Inline "+" add buttons on headings
+function plus(refill) {
+  for (const h of document.querySelectorAll("main > h2, #boxes > h2, #dobox > h2, #pl")) {
+    if (["Songs we love", "Why I love you", "Our voice notes", "Us", "One last thing"].includes(h.dataset.key || h.textContent)) continue;
+    let fresh = false;
+    if (!h.dataset.made) {
+      h.dataset.made = 1;
+      h.dataset.key = h.dataset.key || h.textContent;
+      const c = el("div");
+      c.append(el("div"), el("div"));
+      h.after(c);
+      fresh = true;
+    }
+    const key = h.dataset.key;
+    const [form, list] = h.nextElementSibling.children;
+    if (ready && !h.querySelector("button")) {
+      const b = el("button", "+");
+      b.type = "button";
+      b.setAttribute("aria-label", "Add to " + key);
+      b.style.cssText = "margin-left:12px;padding:2px 18px;font-size:2rem;vertical-align:middle";
+      b.onclick = () => {
+        if (form.children.length) {
+          form.replaceChildren();
+          return;
+        }
+        const t = el("textarea");
+        const f = el("input");
+        const s = el("button", "Add");
+        const m = el("p");
+        t.rows = 3;
+        t.placeholder = "Write whatever you want";
+        t.setAttribute("aria-label", "Add to " + key);
+        t.style.cssText = "box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:20px;border:2px solid #f4b6c8;background:#fff;color:#5a2a3f";
+        f.type = "file";
+        f.accept = "image/*";
+        f.setAttribute("aria-label", "Photo to add");
+        s.type = "button";
+        s.onclick = async () => {
+          if (!t.value.trim() && !f.files[0]) {
+            m.textContent = "Write something or choose a photo.";
+            return;
+          }
+          s.disabled = true;
+          m.textContent = "Saving…";
+          try {
+            const photo = f.files[0] ? (await putMedia(f.files[0])).id : "";
+            keep([...(data.extras || []), { id: Date.now(), key, text: t.value.trim(), photo }]);
+            form.replaceChildren();
+          } catch (x) {
+            m.textContent = "Not saved: " + x.message;
+            s.disabled = false;
+          }
+        };
+        form.append(t, f, s, m);
+      };
+      h.append(b);
+      fresh = true;
+    }
+    if (refill === true || fresh) {
+      list.replaceChildren(
+        ...(data.extras || []).filter(v => v.key === key).map(v => {
+          const a = el("div");
+          a.style.cssText = "white-space:pre-wrap;margin:12px 0";
+          if (v.photo) {
+            const img = el("img");
+            setMediaSrc(img, v.photo);
+            img.alt = v.text || "Our photo";
+            img.style.cssText = "max-width:100%;border-radius:20px";
+            a.append(img);
+          }
+          if (v.text) a.append(el("p", v.text));
+          if (ready) {
+            const x = el("button", "Remove");
+            x.type = "button";
+            x.style.cssText = "font-size:.9rem;padding:6px 16px";
+            x.onclick = () => {
+              if (!x.dataset.sure) {
+                x.dataset.sure = 1;
+                x.textContent = "Tap again to remove";
+                return;
+              }
+              try {
+                keep((data.extras || []).filter(e => e.id !== v.id));
+              } catch (e) {
+                x.textContent = "Not removed";
+              }
+            };
+            a.append(x);
+          }
+          return a;
+        })
+      );
+    }
+  }
+}
+
+// Playlist & song banner logic
+function keepSongs(change) {
+  try {
+    saveContent({ ...data, ...change });
+    render();
+    return true;
+  } catch (x) {
+    $("sm").textContent = "Not saved: " + x.message;
+    return false;
+  }
+}
+
+function songs() {
+  const au = $("au");
+  const list = [...(data.songs || [])];
+  if (data.music && !list.some(s => s.id === data.music)) {
+    list.unshift({ id: data.music, name: "Our song" });
+  }
+  $("addsong").hidden = !ready;
+  $("vol").oninput = e => { au.volume = e.target.value; };
+  $("songs").replaceChildren(
+    ...(list.length
+      ? list.map(s => {
+          const row = el("p");
+          const play = el("button", "▶ " + s.name + (s.id === data.music ? " (background)" : ""));
+          play.type = "button";
+          play.onclick = () => {
+            setMediaSrc(au, s.id);
+            au.play().catch(() => {});
+            $("mus").hidden = false;
+            banners();
+          };
+          row.append(play);
+          if (ready) {
+            const bg = el("button", "Set as background");
+            const x = el("button", "Remove");
+            bg.type = x.type = "button";
+            bg.style.cssText = x.style.cssText = "font-size:.85rem;padding:8px 14px;margin:6px";
+            bg.onclick = () => keepSongs({ music: s.id, songs: list });
+            x.onclick = () => {
+              if (!x.dataset.sure) {
+                x.dataset.sure = 1;
+                x.textContent = "Tap again to remove";
+                return;
+              }
+              keepSongs({
+                songs: list.filter(v => v.id !== s.id),
+                music: data.music === s.id ? "" : data.music
+              });
+            };
+            if (s.id !== data.music) row.append(bg);
+            row.append(x);
+          }
+          return row;
+        })
+      : [el("p", "Our songs will appear here.")])
+  );
+
+  $("sf").onchange = async e => {
+    const added = [...(data.songs || [])];
+    try {
+      for (const f of e.target.files) {
+        $("sm").textContent = "Saving " + f.name + " locally…";
+        added.push({ id: (await putMedia(f)).id, name: f.name.replace(/\.[^.]+$/, "") });
+      }
+      if (keepSongs({ songs: added, music: data.music || added[0]?.id || "" })) {
+        $("sm").textContent = "Songs added 💗";
+      }
+    } catch (x) {
+      $("sm").textContent = "Upload failed: " + x.message;
+    }
+    e.target.value = "";
+  };
+}
+
+function banners() {
+  const list = [...(data.songs || [])];
+  if (data.music && !list.some(s => s.id === data.music)) {
+    list.unshift({ id: data.music, name: "Our song" });
+  }
+  const show = s => {
+    const b = $("banner");
+    if (!s) {
+      b.replaceChildren();
+      return;
+    }
+    b.style.cssText = "position:relative;overflow:hidden;border-radius:28px;min-height:200px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(135deg,#f48aa6,#7a2342);margin-bottom:16px";
+    const t = el("div", "🎶 " + s.name);
+    t.style.cssText = "position:relative;width:100%;padding:14px;background:rgba(0,0,0,.45);color:#fff;font:2rem Parisienne,cursive";
+    if (s.cover) {
+      const img = el("img");
+      setMediaSrc(img, s.cover);
+      img.alt = "";
+      img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+      b.replaceChildren(img, t);
+    } else {
+      b.replaceChildren(t);
+    }
+  };
+  const currentId = $("au").dataset.mediaId;
+  show(list.find(s => s.id === currentId) || list[0]);
+
+  [...$("songs").children].forEach((row, n) => {
+    const s = list[n];
+    if (!s) return;
+    row.firstChild.addEventListener("click", () => show(s));
+    if (!ready) return;
+    const lab = el("label", " Banner picture ");
+    const f = el("input");
+    f.type = "file";
+    f.accept = "image/*";
+    lab.style.cssText = "display:block;font-size:.85rem";
+    lab.append(f);
+    row.append(lab);
+    f.onchange = async () => {
+      if (!f.files[0]) return;
+      $("sm").textContent = "Saving picture…";
+      try {
+        const cover = (await putMedia(f.files[0])).id;
+        if (keepSongs({ songs: list.map(v => v.id === s.id ? { ...v, cover } : v) })) {
+          $("sm").textContent = "Banner added 💗";
+        }
+      } catch (x) {
+        $("sm").textContent = "Upload failed: " + x.message;
+      }
+    };
+  });
+}
+
+// "+ Add more photos" Polaroid card
+function morePhotos() {
+  if (!ready) return;
+  const f = el("figure");
+  const lab = el("label");
+  const inp = el("input");
+  const face = el("div", "+");
+  const cap = el("figcaption", "Add more photos");
+  f.className = "empty";
+  lab.style.cssText = "display:block;cursor:pointer";
+  face.style.fontSize = "5rem";
+  inp.type = "file";
+  inp.accept = "image/*";
+  inp.multiple = true;
+  inp.style.cssText = "position:absolute;opacity:0;width:1px;height:1px";
+  inp.setAttribute("aria-label", "Add more photos");
+  inp.onchange = async () => {
+    const added = [];
+    try {
+      for (const file of inp.files) {
+        cap.textContent = "Saving…";
+        added.push({ id: (await putMedia(file)).id, cap: "" });
+      }
+      saveContent({ ...data, photos: [...(data.photos || []), ...added] });
+      window.newNote = added[0]?.id;
+      render();
+    } catch (x) {
+      cap.textContent = "Not saved: " + x.message;
+    }
+  };
+  lab.append(inp, face, cap);
+  f.append(lab);
+  $("photos").append(f);
+}
+
+// Editable inline captions under each Polaroid photo
+function photoNotes() {
+  $("photos").querySelectorAll(":scope > figure:not(.empty)").forEach((f, n) => {
+    const p = (data.photos || [])[n];
+    const c = f.querySelector("figcaption");
+    if (!p || !c) return;
+    c.style.whiteSpace = "pre-wrap";
+    if (!ready) return;
+    const t = el("textarea");
+    const m = el("small");
+    t.rows = 3;
+    t.value = p.cap || "";
+    t.placeholder = "Write anything here";
+    t.setAttribute("aria-label", "Note for photo " + (n + 1));
+    t.style.cssText = "box-sizing:border-box;width:100%;font:inherit;text-align:center;border:0;resize:none;field-sizing:content;background:transparent;color:inherit;padding:6px";
+    t.onchange = () => {
+      m.textContent = "Saving…";
+      try {
+        saveContent({ ...data, photos: (data.photos || []).map(v => v.id === p.id ? { ...v, cap: t.value } : v) });
+        m.textContent = "Saved 💗";
+      } catch (x) {
+        m.textContent = "Not saved: " + x.message;
+      }
+    };
+    c.replaceChildren(t, m);
+    if (p.id === window.newNote) {
+      window.newNote = null;
+      setTimeout(() => {
+        t.focus();
+        f.scrollIntoView({ block: "center" });
+      }, 300);
+    }
+  });
+}
+
+// Add to dreams button
+$("ndb").onclick = () => {
+  const text = $("ndt").value.trim().replace(/\s*\n\s*/g, " ");
+  if (!text) {
+    $("ndm").textContent = "Write something first.";
+    return;
+  }
+  $("ndb").disabled = true;
+  try {
+    saveContent({ ...data, dreams: (data.dreams || "") + "\n" + text });
+    render();
+    $("ndt").value = "";
+    $("ndm").textContent = "Added 💗";
+  } catch (x) {
+    $("ndm").textContent = "Not saved: " + x.message;
+  }
+  $("ndb").disabled = false;
+};
+
+// Falling rose petals
+for (let n = 0; n < 14; n++) {
+  const e = el("span", "");
+  e.className = "p";
+  e.setAttribute("aria-hidden", "true");
+  e.style.left = Math.random() * 95 + "%";
+  e.style.animationDuration = (9 + Math.random() * 9) + "s";
+  e.style.animationDelay = (-Math.random() * 18) + "s";
+  document.body.append(e);
+}
+
+// "I want us to do", "Our promises", and "My messages to you" boxes
+(() => {
+  const kinds = [
+    ["do", "I want us to do"],
+    ["promise", "Our promises"],
+    ["msg", "My messages to you"]
+  ];
+  const lists = {};
+
+  const renderWishes = () => {
+    const all = [...(data.wishes || [])].sort((a, b) => b.at - a.at);
+    for (const [k] of kinds) {
+      lists[k].replaceChildren(
+        ...all
+          .filter(w => (w.kind || "msg") === k)
+          .map(w => el("blockquote", w.text + " — " + new Date(w.at).toLocaleDateString()))
+      );
+    }
+  };
+
+  for (const [k, title] of kinds) {
+    const t = el("textarea");
+    const go = el("a", "Send to my love 💌");
+    const m = el("p");
+    const list = el("div");
+    lists[k] = list;
+
+    t.rows = 4;
+    t.maxLength = 1000;
+    t.setAttribute("aria-label", title);
+    t.style.cssText = "box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:8px";
+
+    go.target = "_blank";
+    go.rel = "noopener";
+    go.href = "https://wa.me/";
+    go.style.cssText = "display:inline-block;background:var(--rose);color:var(--ink);padding:12px 26px;border-radius:40px;text-decoration:none";
+
+    t.oninput = () => {
+      go.href = "https://wa.me/?text=" + encodeURIComponent(title + ": " + t.value);
+    };
+
+    go.onclick = e => {
+      const text = t.value.trim();
+      if (!text) {
+        e.preventDefault();
+        m.textContent = "Write something first.";
+        return;
+      }
+      try {
+        saveContent({ ...data, wishes: [...(data.wishes || []), { kind: k, text, at: Date.now() }] });
+        renderWishes();
+        m.textContent = "Saved here. Now press send in WhatsApp.";
+      } catch (x) {
+        m.textContent = "Now press send in WhatsApp.";
+      }
+    };
+
+    let send = go;
+    if (k === "promise") {
+      t.oninput = null;
+      send = el("button", "Add our promise 🤝");
+      send.type = "button";
+      send.onclick = () => {
+        const text = t.value.trim();
+        if (!text) {
+          m.textContent = "Write something first.";
+          return;
+        }
+        try {
+          saveContent({ ...data, wishes: [...(data.wishes || []), { kind: k, text, at: Date.now() }] });
+          renderWishes();
+          t.value = "";
+          m.textContent = "Added 💗";
+        } catch (x) {
+          m.textContent = "Could not save locally.";
+        }
+      };
+    }
+
+    if (k === "msg" || k === "do") {
+      const sv = el("button", "Save it on the site 💾");
+      const row = el("p");
+      sv.type = "button";
+      sv.style.marginRight = "10px";
+      sv.onclick = () => {
+        const text = t.value.trim();
+        if (!text) {
+          m.textContent = "Write something first.";
+          return;
+        }
+        sv.disabled = true;
+        try {
+          saveContent({ ...data, wishes: [...(data.wishes || []), { kind: k, text, at: Date.now() }] });
+          renderWishes();
+          t.value = "";
+          go.href = "https://wa.me/";
+          m.textContent = "Saved 💗";
+        } catch (x) {
+          m.textContent = "Could not save locally.";
+        }
+        sv.disabled = false;
+      };
+      row.append(sv, go);
+      send = row;
+    }
+
+    $(k === "do" ? "dobox" : "boxes").append(el("h2", title), t, send, m, list);
+  }
+
+  renderWishes();
+  window.addEventListener("site-content-updated", renderWishes);
+})();
+
+// Interactive memory album with photo uploads stored in IndexedDB
+(() => {
+  const renderAlbum = () => {
+    const sorted = [...(data.album || [])].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    $("album").replaceChildren(
+      ...sorted.map(v => {
+        const a = el("article");
+        a.append(el("h3", v.title));
+        if (v.date) a.append(el("p", v.date));
+        if (v.photo) {
+          const img = el("img");
+          setMediaSrc(img, v.photo);
+          img.alt = v.title;
+          img.style.cssText = "max-width:100%;border-radius:18px;margin-bottom:12px;display:block";
+          a.append(img);
+        }
+        a.append(el("p", v.story || ""));
+        const x = el("button", "Remove memory");
+        x.type = "button";
+        x.onclick = () => {
+          if (x.dataset.sure) {
+            saveContent({ ...data, album: (data.album || []).filter(item => item.id !== v.id) });
+            renderAlbum();
+          } else {
+            x.dataset.sure = 1;
+            x.textContent = "Tap again to remove";
+          }
+        };
+        a.append(x);
+        return a;
+      })
+    );
+  };
+
+  const box = el("details");
+  const t = el("input");
+  const day = el("input");
+  const st = el("textarea");
+  const f = el("input");
+  const go = el("button", "Save this memory");
+  const m = el("p");
+
+  t.type = "text";
+  day.type = "date";
+  f.type = "file";
+  f.accept = "image/*";
+  st.rows = 5;
+  t.placeholder = "Title";
+  st.placeholder = "What happened?";
+
+  for (const [n, l] of [[t, "Title"], [day, "Date"], [st, "Story"], [f, "Photo"]]) {
+    const w = el("label", l);
+    w.style.cssText = "display:block;padding:0 20px 12px";
+    n.style.cssText = "box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #f4b6c8;border-radius:8px;margin-top:4px";
+    w.append(n);
+    box.append(w);
+  }
+
+  go.type = "button";
+  go.style.margin = "0 20px 20px";
+  m.style.padding = "0 20px 16px";
+  box.prepend(el("summary", "Add a memory"));
+  box.append(go, m);
+  $("addm").append(box);
+
+  go.onclick = async () => {
+    if (!t.value.trim()) {
+      m.textContent = "Give the memory a title.";
+      return;
+    }
+    go.disabled = true;
+    m.textContent = "Saving…";
+    try {
+      const photo = f.files[0] ? (await putMedia(f.files[0])).id : "";
+      saveContent({
+        ...data,
+        album: [...(data.album || []), { id: "m" + Date.now(), title: t.value.trim(), date: day.value, story: st.value, photo }]
+      });
+      renderAlbum();
+      t.value = day.value = st.value = f.value = "";
+      m.textContent = "Saved 💗";
+    } catch (x) {
+      m.textContent = "Not saved: " + x.message;
+    }
+    go.disabled = false;
+  };
+
+  renderAlbum();
+  window.addEventListener("site-content-updated", renderAlbum);
+})();
+
+// Scroll reveal observer
+const rio = new IntersectionObserver(l =>
+  l.forEach(v => {
+    if (v.isIntersecting) {
+      v.target.classList.add("on");
+      rio.unobserve(v.target);
+    }
+  })
+);
+const scan = () =>
+  document.querySelectorAll("main > :not(#ed), #quotes > *, #letters > *, #mem > *, #album > *, #dreams > *, #boxes > *, #dobox > *, #photos > *")
+    .forEach(e => {
+      if (!e.classList.contains("rv")) {
+        e.classList.add("rv");
+        rio.observe(e);
+      }
+    });
+new MutationObserver(scan).observe(document.querySelector("main"), { childList: true, subtree: true });
+scan();
+
+// Voice notes recorder (up to 30 seconds each, saved in IndexedDB)
+(() => {
+  let mr;
+  let cancelled = false;
+  const say = x => { $("vm").textContent = x; };
+
+  const renderVoices = () => {
+    const sorted = [...(data.voices || [])].sort((a, b) => b.at - a.at);
+    $("voice").replaceChildren(
+      ...sorted.map(v => {
+        const f = el("div");
+        const a = el("audio");
+        a.controls = true;
+        setMediaSrc(a, v.audio);
+        a.onplay = () => $("au").pause();
+        const del = el("button", "Remove");
+        del.type = "button";
+        del.style.cssText = "font-size:.85rem;padding:6px 14px;margin-left:8px";
+        del.onclick = () => {
+          if (!del.dataset.sure) {
+            del.dataset.sure = 1;
+            del.textContent = "Tap again to remove";
+            return;
+          }
+          saveContent({ ...data, voices: (data.voices || []).filter(item => item.at !== v.at) });
+          renderVoices();
+        };
+        const label = el("p", "🎙️ Voice note · " + new Date(v.at).toLocaleString());
+        label.append(del);
+        f.append(label, a);
+        return f;
+      })
+    );
+  };
+
+  $("rec").onclick = async () => {
+    if (mr && mr.state === "recording") {
+      mr.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const parts = [];
+      cancelled = false;
+      $("au").pause();
+      mr = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+      mr.ondataavailable = e => parts.push(e.data);
+      const stop = setTimeout(() => {
+        if (mr.state === "recording") mr.stop();
+      }, 30000);
+      mr.onstop = () => {
+        clearTimeout(stop);
+        stream.getTracks().forEach(t => t.stop());
+        $("rec").textContent = "🎙️ Record a voice note";
+        $("recx").hidden = true;
+        if (cancelled) {
+          say("Recording cancelled. Nothing was saved.");
+          return;
+        }
+        say("Saving…");
+        const blob = new Blob(parts, {
+          type: mr.mimeType && mr.mimeType.startsWith("audio/") ? mr.mimeType : "audio/webm"
+        });
+        putMedia(blob)
+          .then(r => {
+            saveContent({ ...data, voices: [...(data.voices || []), { audio: r.id, at: Date.now() }] });
+            renderVoices();
+            say("Saved 💗");
+          })
+          .catch(() => say("It could not be saved. Send it as a WhatsApp voice note instead."));
+      };
+      mr.start();
+      $("rec").textContent = "⏹ Stop and save";
+      $("recx").hidden = false;
+      say("Recording…");
+    } catch (x) {
+      say("The microphone is not available here. Try opening the site in your phone’s browser.");
+    }
+  };
+
+  $("recx").onclick = () => {
+    if (mr && mr.state === "recording") {
+      cancelled = true;
+      mr.stop();
+    }
+  };
+
+  renderVoices();
+  window.addEventListener("site-content-updated", renderVoices);
+})();
+
+// Full-screen detail reader overlay
+const pg = el("div");
+pg.hidden = true;
+pg.style.cssText = "position:fixed;inset:0;z-index:30;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 40px;background:#4a0f2b;color:#fff1f3;white-space:pre-wrap";
+document.body.append(pg);
+
+const closePage = () => {
+  pg.hidden = true;
+  pg.replaceChildren();
+  document.body.style.overflow = "";
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closePage();
+});
+
+document.querySelector("main").addEventListener("click", e => {
+  if (e.target.closest("button, a, input, textarea, label, audio")) return;
+  const it = e.target.closest("#letters details, #mem article, #album article, #photos figure:not(.empty)");
+  if (!it) return;
+  e.preventDefault();
+  const c = it.cloneNode(true);
+  c.querySelectorAll("button").forEach(x => x.remove());
+  [c, ...c.querySelectorAll("*")].forEach(x => x.classList.remove("rv", "on", "w"));
+  if (c.tagName === "DETAILS") c.open = true;
+  c.style.margin = "20px auto";
+  c.style.maxWidth = "800px";
+  const back = el("button", "← Back");
+  back.type = "button";
+  back.onclick = closePage;
+  pg.replaceChildren(back, c);
+  pg.hidden = false;
+  pg.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+});
+</script></body></html>
